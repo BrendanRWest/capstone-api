@@ -100,4 +100,11 @@ public class ShoppingCartService
         // Return the shopping cart
         return getByUserId(userId);
     }
+
+    @Transactional
+    public ShoppingCart clearCart(int userId)
+    {
+        shoppingCartRepository.deleteByUserId(userId);
+        return new ShoppingCart();
+    }
 }
