@@ -79,4 +79,25 @@ public class ShoppingCartService
         // return the shopping cart to the controller
         return getByUserId(userId);
     }
+
+    @Transactional
+    public ShoppingCart updateQuantity(int userId, int productId, int quantity) {
+
+        // Get the cart item
+        CartItem cartItem = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+
+        // Make sure the cart item actually exists
+        if (cartItem == null) {
+            return null;
+        }
+
+        // Set the new quantity
+        cartItem.setQuantity(quantity);
+
+        // Save the updated cart item
+        shoppingCartRepository.save(cartItem);
+
+        // Return the shopping cart
+        return getByUserId(userId);
+    }
 }

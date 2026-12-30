@@ -6,6 +6,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import org.yearup.models.ShoppingCart;
+import org.yearup.models.ShoppingCartItem;
 import org.yearup.models.User;
 import org.yearup.service.ShoppingCartService;
 import org.yearup.service.UserService;
@@ -69,6 +70,32 @@ public class ShoppingCartController
     // http://localhost:8080/cart/products/15  (15 is the productId to be updated)
     // the BODY should be a ShoppingCartItem - quantity is the only value that will be updated; return the cart (200 OK)
 
+
+    @PutMapping("products/{productId}")
+    public ShoppingCart updateQuantity(@PathVariable int productId, @RequestBody ShoppingCartItem item,
+                                       Principal principal) {
+        // Ensure the quantity never falls below 1
+        // 0 would mean the item is removed entirely, but I don't want to have to deal with that lol
+        if (item.getQuantity() < 1) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+        }
+
+        // Getting the current user
+        String userName = principal.getName();
+        User user = userService.getByUserName(userName);
+        int userId = user.getId();
+
+        // Updating the cart item quantity
+        ShoppingCart cart = shoppingCartService.updateQuantity(userId, productId, item.getQuantity());
+
+        // Throw an exception if no cart is found
+        if (cart == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
+
+        // Return the shopping cart to the front end
+        return cart;
+    }
 
     // add a DELETE method to clear all products from the current users cart
     // http://localhost:8080/cart  - return the (now empty) cart so the front end can refresh it (200 OK)
