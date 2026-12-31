@@ -70,6 +70,8 @@ public class ShoppingCartController
     // add a PUT method to update an existing product in the cart - the url should be
     // http://localhost:8080/cart/products/15  (15 is the productId to be updated)
     // the BODY should be a ShoppingCartItem - quantity is the only value that will be updated; return the cart (200 OK)
+
+    // For this method, a JSON is being passed containing the quantity they want added
     @PutMapping("products/{productId}")
     public ShoppingCart updateQuantity(@PathVariable int productId, @RequestBody ShoppingCartItem item,
                                        Principal principal) {
