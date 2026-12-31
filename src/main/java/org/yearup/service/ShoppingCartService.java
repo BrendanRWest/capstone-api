@@ -26,7 +26,9 @@ public class ShoppingCartService
     public ShoppingCart getByUserId(int userId)
     {
         // load the user's cart rows, look up each product, and build the ShoppingCart
-        ShoppingCart cart = new ShoppingCart(); // Create a cart, it starts empty
+
+        // Create a cart, it starts empty
+        ShoppingCart cart = new ShoppingCart();
 
         // Load the user's cart and items if there are any
         List<CartItem> cartItems = shoppingCartRepository.findByUserId(userId);
